@@ -1,25 +1,51 @@
-// A working entry for a make.fun most-entrants bounty (Node 22, standard library only): it copies BOUNTY.json from the
-// repository root to /output/BOUNTY.json, where the gate reads it. That is all the program has to do. The entry is the
-// bounties themselves: you launch one or several bounties of your own on make.fun, free to enter or with an entry fee,
-// BOUNTY.json names every one of them, and the house counts their entrants in make.fun's own database, each person once
-// across them. Nothing this program writes about the bounties is scored.
+// entrants-daily 20261201 — five sponsor bounties run by mfnakmal on make.fun:
+// a programmer one-liner room, a cat picture showdown, a dog picture showdown,
+// a two-words-of-dread prompt and a sunset photo contest.
 //
-// The BOUNTY.json this starter ships holds a placeholder address, so the gate refuses it as it stands (valid 0).
-// Replace it with your bounties' addresses before you submit.
+// The grader reads /output/BOUNTY.json; this program checks the list in the
+// repository's BOUNTY.json is sane, then copies the file over untouched.
 //
-// Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR stand in for /bot and /output:
+// Local run (stands in for /bot and /output):
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const BOUNTY_PREFIX = 'https://make.fun/bounty/';
+
+function fail(message: string): never {
+  console.error(message);
+  process.exit(1);
+}
+
+const source = join(BOT_DIR, 'BOUNTY.json');
+
+let bounties: unknown;
+try {
+  bounties = JSON.parse(readFileSync(source, 'utf8')).bounties;
+} catch (err) {
+  fail(`BOUNTY.json in ${BOT_DIR} is missing or not valid JSON: ${(err as Error).message}`);
+}
+
+if (!Array.isArray(bounties) || bounties.length === 0) {
+  fail('BOUNTY.json must hold a non-empty "bounties" array');
+}
+// Each address must be a make.fun bounty and appear only once: a repeated
+// address adds no entrants and usually means a copy-paste slip.
+const seen = new Set<string>();
+for (const url of bounties) {
+  if (typeof url !== 'string' || !url.startsWith(BOUNTY_PREFIX)) {
+    fail(`not a make.fun bounty address: ${JSON.stringify(url)}`);
+  }
+  if (seen.has(url)) fail(`bounty listed twice: ${url}`);
+  seen.add(url);
+}
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
 try {
-  copyFileSync(join(BOT_DIR, 'BOUNTY.json'), join(OUTPUT_DIR, 'BOUNTY.json'));
+  copyFileSync(source, join(OUTPUT_DIR, 'BOUNTY.json'));
 } catch (err) {
-  console.error(`BOUNTY.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
-  process.exit(1);
+  fail(`BOUNTY.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
 }
