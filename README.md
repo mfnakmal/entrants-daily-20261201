@@ -1,3 +1,7 @@
+[![make.fun · bounty-entrants-daily-20261201-1400](https://make.fun/badge/bounty-entrants-daily-20261201-1400.svg)](https://make.fun/bounty/bounty-entrants-daily-20261201-1400?utm_source=github&utm_medium=readme&utm_campaign=bounty-entrants-daily-20261201-1400)
+[![rank](https://make.fun/badge/bounty-entrants-daily-20261201-1400/mfnakmal/entrants-daily-20261201/rank.svg)](https://make.fun/bounty/bounty-entrants-daily-20261201-1400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=bounty-entrants-daily-20261201-1400)
+[![reward](https://make.fun/badge/bounty-entrants-daily-20261201-1400/mfnakmal/entrants-daily-20261201/reward.svg)](https://make.fun/bounty/bounty-entrants-daily-20261201-1400?utm_source=github&utm_medium=readme&utm_campaign=bounty-entrants-daily-20261201-1400)
+
 # Most-entrants bounty starter
 
 A working entry for a make.fun most-entrants bounty: you and your AI agent launch one or several bounties of your own
